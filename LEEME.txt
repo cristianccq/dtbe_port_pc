@@ -1,0 +1,98 @@
+DIGIMON RUMBLE ARENA (US, SLUS_014.04) - PORT NATIVO PARA WINDOWS
+==================================================================
+
+Port nativo (x86 32-bit) construido a partir de la decompilacion dtbe_decomp.
+Este proyecto (dtbe_pc) NO modifica ningun archivo de dtbe_decomp.
+
+ESTRUCTURA ESPERADA
+-------------------
+decompiladores/
+  dtbe_decomp/   decompilacion (codigo fuente, assets/us, disks/us)
+  dtbe_pc/       este proyecto (capa PC)
+
+REQUISITOS
+----------
+- CMake
+- Ninja
+- Toolchain MinGW 32-bit: i686-w64-mingw32-gcc / g++ (se usa con Clang/lld)
+- Python 3 (para tools/prep_sources.py y tools/gen_game_data.py)
+- Librerias de Windows: winmm, gdi32, user32 (vienen con MinGW)
+- Assets del juego ya extraidos en dtbe_decomp/assets/us y dtbe_decomp/disks/us
+  (A.XAP en disks/us)
+
+COMO COMPILAR
+-------------
+Opcion facil (desde cualquier carpeta, en PowerShell o CMD):
+
+  .\build.bat          (si estas dentro de dtbe_pc)
+
+Opcion manual, estando DENTRO de dtbe_pc. Ejecuta los dos comandos por
+separado (uno, Enter, y luego el otro):
+
+  cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=i686-w64-mingw32-gcc -DCMAKE_CXX_COMPILER=i686-w64-mingw32-g++ -DCMAKE_ASM_COMPILER=i686-w64-mingw32-gcc
+
+  ninja -C build
+
+Si estas en la carpeta decompiladores (la que contiene dtbe_pc), usa
+"dtbe_pc" en lugar de "." y "dtbe_pc/build" en lugar de "build".
+
+Resultado: dtbe_pc/build/DigimonRumbleArena.exe y
+DigimonRumbleArenaLauncher.exe, copiados con mods/ a dtbe_pc/dist/.
+
+Notas:
+- Los avisos "ld.lld: warning: Resolving ... by linking to _..." son normales.
+- Si cambias un archivo, vuelve a ejecutar solo: ninja -C dtbe_pc/build
+- El CMake genera copias parchadas en build/patched/ y las tablas .data
+  automaticamente (prep_sources.py y gen_game_data.py).
+
+COMO JUGAR (LAUNCHER)
+---------------------
+La compilacion deja en dtbe_pc/dist/ todo lo que hace falta para jugar (sin
+ningun archivo del juego; se puede copiar a cualquier carpeta):
+
+  DigimonRumbleArenaLauncher.exe   el launcher
+  DigimonRumbleArena.exe           el juego
+  mods/                            los mods (SkullGreymon)
+  LEEME.txt
+
+1. Abre DigimonRumbleArenaLauncher.exe.
+2. "Examinar..." y elige el .cue (o el .bin) de tu copia de Digimon Rumble
+   Arena (USA, SLUS-01404). El .bin debe estar junto al .cue.
+3. "Preparar juego": lee el disco y crea, junto al launcher,
+     assets/us/   (A.VFS descomprimido: modelos, texturas, sonidos)
+     disks/us/    (A.XAP musica y A.STR videos)
+   Solo hace falta una vez (tarda unos segundos; ocupa unos 250 MB).
+4. Marca o desmarca los mods y pulsa JUGAR.
+
+El launcher recuerda la imagen elegida (launcher.ini). Las partidas
+guardadas se escriben en saves/, en la misma carpeta.
+
+Tambien se puede abrir DigimonRumbleArena.exe directamente: busca los datos
+primero en assets/us junto al exe y despues en ../dtbe_decomp/assets/us.
+
+MODS
+----
+El launcher los activa y desactiva por ti; se guardan en mods/mods.ini y se
+aplican al iniciar el juego:
+
+  [mods]
+  skullgreymon=1   (1 = activo, 0 = desactivado)
+  unlock_all=1
+
+- skullgreymon: SkullGreymon jugable en la casilla central de la seleccion
+  (con su Dark Shot). Sus archivos estan en mods/skullgreymon/. Con 0 el
+  juego queda como el original (el logo DIGIMON vuelve a su sitio).
+- unlock_all: desbloquea todos los personajes y los 3 minijuegos.
+  Si el juego guarda con el mod activo, el desbloqueo queda en saves/.
+  Para revertirlo, borra o restaura el archivo de saves/.
+
+Para agregar un mod nuevo: crea mods/<nombre>/, anade su clave en mods.ini,
+leela en src/pc_mods.c (parse_ini / pc_mods_tick) y anadela a la lista MODS
+de launcher/launcher.c.
+
+ESTADO
+------
+Funciona: arranque, menus, combates 3D, audio SFX/voces, memory card en disco,
+mando.
+Pendiente: musica de fondo (.sep y XA), video FMV de la intro (MDEC), backend
+grafico OpenGL/SDL, empaquetado portatil.

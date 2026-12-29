@@ -1,0 +1,24 @@
+# Compilacion y salida local
+build/
+dist/
+__pycache__/
+*.pyc
+
+# Datos del juego (no se suben: cada uno usa su propio disco)
+assets/
+disks/
+saves/
+launcher.ini
+
+# Datos de DW2003 y temporales de los scripts de portrait
+data/
+*.npy
+tools/portrait/*.png
+
+# Modelo fuente de referencia (solo para previsualizar; procedencia sin confirmar)
+mods/skullgreymon/raw/
+
+# Derivados de datos del juego: los genera tools/generate_skullgreymon.py
+mods/skullgreymon/
+src/skullgreymon_*.h
+tools/portrait/skull_icon_src.jpeg
