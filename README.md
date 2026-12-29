@@ -15,6 +15,12 @@ activables desde `mods/mods.ini`. Incluye el mod **SkullGreymon** (jugable en la
 Este repositorio **no contiene ningún archivo del juego**: ni el disco, ni `assets/`, ni `disks/`, ni música, ni
 vídeo. Hace falta tu propia copia.
 
+## Captura
+
+![Pantalla de selección con SkullGreymon en la casilla central](docs/seleccion_skullgreymon.png)
+
+SkullGreymon aparece en la casilla central de la selección (con su icono y su portrait al elegirlo).
+
 ## Contenido
 
 | Carpeta / archivo | Qué es |
@@ -58,6 +64,23 @@ ninja -C build
 
 La compilación deja en `dist/` los dos ejecutables (`DigimonRumbleArena.exe` y `DigimonRumbleArenaLauncher.exe`) junto
 con `mods/` y `LEEME.txt`. `dist/` no contiene datos del juego y se puede compartir.
+
+## Controles
+
+Los controles por teclado son los del código del port (`src/pc_video.c`). Si tienes un mando XInput, también funciona.
+
+| Acción del juego (PS1) | Teclado | Mando XInput |
+| --- | --- | --- |
+| Arriba / Abajo / Izquierda / Derecha | `W` / `S` / `A` / `D` o flechas | D-pad o stick |
+| Cruz (confirmar, atacar) | `Z`, `K` o `Espacio` | A |
+| Círculo | `X` o `L` | B |
+| Triángulo | `V` o `I` | Y |
+| Cuadrado | `C` o `J` | X |
+| L1 / R1 | `Q` / `E` | LB / RB |
+| L2 / R2 | `1` / `3` | LT / RT |
+| Start | `Intro` | Start |
+| Select | `Retroceso` | Back |
+| Salir del juego | `Esc` | — |
 
 ## Jugar
 
@@ -140,3 +163,13 @@ Sin ese archivo, se usan los `title/charasel.tim` ya incluidos en el mod.
 ## Licencia
 
 Código de este repositorio: [MIT](LICENSE). No incluye datos del juego.
+
+## TODO
+
+Pendiente en SkullGreymon:
+
+- [ ] **Sonidos propios.** Ahora usa los de BlackWarGreymon (voz `0x119` y disparo) y el de explosión de WarGreymon
+      (`0x11C`). Hay que buscar o crear sonidos de SkullGreymon en la banca de sonidos.
+- [ ] **Movimientos propios con animaciones.** Hoy solo tiene el misil (Dark Shot, especial 1). Faltan los demás
+      movimientos (ataques normales, especiales 2 y 3, y la animación de victoria) con sus propias animaciones.
+- [ ] Comprobar en juego SkullGreymon con `skullgreymon=1` y con `skullgreymon=0`.
