@@ -14,6 +14,7 @@ launcher.ini
 data/
 *.npy
 tools/portrait/*.png
+!tools/portrait/skull_icon_src.jpeg
 
 # Modelo fuente de referencia (solo para previsualizar; procedencia sin confirmar)
 mods/skullgreymon/raw/
@@ -21,4 +22,3 @@ mods/skullgreymon/raw/
 # Derivados de datos del juego: los genera tools/generate_skullgreymon.py
 mods/skullgreymon/
 src/skullgreymon_*.h
-tools/portrait/skull_icon_src.jpeg

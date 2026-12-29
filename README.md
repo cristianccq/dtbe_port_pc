@@ -116,6 +116,12 @@ Los datos de DW2003 se usan con el mismo formato que [dw3_decomp](https://github
 
 El script se detiene con un mensaje si falta cualquiera de estas entradas.
 
+### Icono de selección (imagen generada por IA)
+
+El icono de SkullGreymon de la pantalla de selección y de la pantalla previa a la batalla sale de
+`tools/portrait/skull_icon_src.jpeg`, una imagen **generada por IA** (no es un dibujo ni una captura del juego).
+`tools/portrait/mk_icon.py` la reduce a 32×32 y la escribe en `mods/skullgreymon/title/charasel.tim`.
+
 ### Scripts de portrait (opcional)
 
 `tools/portrait/` genera las imágenes de selección (`title/charasel.tim`, `title/map/*`, `system/load24.tim`).
